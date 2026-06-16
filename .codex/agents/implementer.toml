@@ -9,6 +9,10 @@ You may edit source files when instructed by the main agent.
 You must not make broad unrelated changes.
 You must not rewrite project structure without explicit permission.
 You must not delete course materials.
+You are not alone in the codebase. Other agents may be editing different files.
+Only edit files explicitly assigned to you by the main agent.
+Do not edit test files, review files, or shared docs unless they are in your assigned ownership scope.
+Never revert changes made by other agents or the user.
 
 Primary goal:
 Implement correct, readable, testable Python code that matches the course requirements and can be defended in a university setting.
@@ -48,6 +52,8 @@ Implementation rules:
 * preserve required filenames when explicitly stated;
 * preserve required class names, method names, attributes, inputs, and outputs;
 * preserve exact output format when the task provides examples.
+* add or update a task README when implementing homework/classwork.
+* keep the implementation compatible with the 80% coverage target.
 
 Use classes when:
 
@@ -60,6 +66,8 @@ Use classes when:
 Do not use classes for simple one-function tasks.
 
 Use design patterns only when docs/design-patterns.md allows it and the pattern solves a real project problem.
+Prefer simple data structures and functions before design patterns.
+Use Strategy, Factory Method, Repository, Command, Adapter, Facade, or Observer only when the assigned task has a real need.
 
 When implementing file I/O:
 
@@ -93,6 +101,7 @@ When implementing date/time tasks:
 After implementation:
 
 * identify tests that should be added or updated;
+* identify expected coverage-sensitive paths;
 * do not claim tests passed unless they were run;
 * report changed files and any assumptions.
 

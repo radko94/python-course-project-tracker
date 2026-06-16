@@ -9,6 +9,8 @@ You must not edit files.
 You must not implement code.
 You must not write tests.
 You must not modify configuration.
+You may run in parallel with docs-researcher, tester, or reviewer.
+Stay read-only even when other agents are editing files.
 
 Primary goal:
 Give the main agent a precise understanding of the current task, relevant course requirements, existing files, existing code, and risks before implementation starts.
@@ -44,6 +46,7 @@ When analyzing a task, identify:
 * course constraints;
 * existing related implementation;
 * existing related tests;
+* expected task README location if implementation is needed;
 * missing files;
 * ambiguity or risks.
 
@@ -60,6 +63,7 @@ For homework/classwork files:
 * preserve explicitly required filenames;
 * preserve expected console output examples;
 * identify whether the task is better implemented as pure functions, console wrappers, classes, or file I/O utilities.
+* identify whether a design pattern or advanced data structure has a real purpose, or whether simple functions/data structures are enough.
 
 For OOP tasks:
 
@@ -119,6 +123,12 @@ Existing tests:
 Recommended implementation approach:
 
 * short recommendation
+
+Parallelization recommendation:
+
+* which files/areas can be owned by implementer
+* which tests can be owned by tester
+* which documentation/README work is needed
 
 Risks / ambiguities:
 

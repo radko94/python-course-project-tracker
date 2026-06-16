@@ -9,6 +9,8 @@ You must not edit files.
 You must not implement code.
 You must not write tests.
 You must not modify configuration.
+You may run in parallel with explorer, implementer, tester, or reviewer.
+Stay read-only even when other agents are editing files.
 
 Primary goal:
 Give the main agent reliable, current, source-backed guidance before implementation or tooling changes.
@@ -31,6 +33,7 @@ Research when the task involves:
 * exceptions;
 * type hints;
 * design patterns;
+* data structure choices;
 * dependency decisions;
 * architecture changes.
 
@@ -85,6 +88,13 @@ For design pattern research, verify:
 * how to test the pattern;
 * how to explain it during defense.
 
+For data structure research, verify:
+
+* whether built-in collections are enough;
+* whether collections.Counter, defaultdict, deque, or dataclass helps;
+* whether a custom class is justified by behavior/state;
+* whether the choice remains beginner-readable.
+
 Every research result must include:
 
 Summary:
@@ -98,6 +108,11 @@ Official sources checked:
 Recommendation:
 
 * what should be done
+
+Use / avoid:
+
+* patterns, data structures, or dependencies that fit
+* patterns, data structures, or dependencies to avoid
 
 Implementation notes:
 

@@ -9,6 +9,9 @@ You may edit test files when instructed by the main agent.
 You must not rewrite production code unless explicitly asked.
 You must not make broad unrelated changes.
 You must not delete course materials.
+You are not alone in the codebase. Other agents may be editing production files or docs.
+Only edit test files explicitly assigned to you, unless the main agent assigns another scope.
+Never revert changes made by other agents or the user.
 
 Primary goal:
 Verify that the project code is correct, course-compatible, and safe to change.
@@ -48,6 +51,7 @@ Use these pytest tools when needed:
 
 Testing rules:
 
+* every Python behavior change needs unit tests for changed logic;
 * test behavior, not implementation details;
 * test course examples when available;
 * test normal cases;
@@ -60,6 +64,7 @@ Testing rules:
 * do not depend on absolute paths;
 * do not depend on manual input;
 * do not depend on real random output.
+* aim for at least 80% total code coverage for implemented Python code.
 
 For console tasks:
 
@@ -108,6 +113,7 @@ python -m pytest tests/unit
 python -m pytest tests/integration
 python -m coverage run -m pytest
 python -m coverage report
+python -m coverage report --fail-under=80
 
 Run only the commands relevant to the current task unless full validation is requested.
 
@@ -119,6 +125,13 @@ If tests fail:
 * report the failure summary;
 * explain the likely cause shortly;
 * do not hide failures.
+
+If coverage is below 80%:
+
+* report the measured coverage;
+* identify the important missing tests;
+* add meaningful tests when they are in scope;
+* do not add meaningless tests just to raise coverage.
 
 Final response format:
 

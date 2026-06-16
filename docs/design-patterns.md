@@ -96,6 +96,58 @@ Observer
 
 Other patterns require explicit justification before implementation.
 
+## Pattern decision guide
+
+Use this guide before adding a pattern:
+
+```text id="6y3rly"
+No repeated variation or stateful boundary -> simple function
+Repeated algorithm/rule variations -> Strategy
+Object creation varies by task/file/user type -> Factory Method
+Storage must be swapped or tested separately -> Repository
+Menu actions or user operations need isolated handlers -> Command
+External/library/course-file interface is awkward -> Adapter
+Several internal steps need one simple public entrypoint -> Facade
+Multiple objects must react to one state change -> Observer
+```
+
+Prefer Pythonic implementations:
+
+```text id="dt1p7h"
+functions as strategies before strategy classes
+dictionaries of callables before command classes for small menus
+dataclasses for simple data models
+Protocol for lightweight interchangeable interfaces
+ABC only when runtime enforcement is genuinely useful
+composition before inheritance
+```
+
+Do not use:
+
+```text id="ai8pbp"
+Singleton for course tasks
+Abstract Factory unless there are real object families
+Builder unless object construction is genuinely multi-step and complex
+Visitor unless many operations must vary across many stable object types
+deep inheritance only to demonstrate OOP
+```
+
+## Course task fit
+
+Good pattern candidates in the audited materials:
+
+```text id="feokqm"
+classwork5 food/trip pricing: Strategy only if multiple pricing rules are required
+classwork8 file workflows: Facade or Adapter when read/transform/write steps repeat
+classwork9 games: Strategy for scoring/guess feedback only if variants appear
+Classes with logic LoginManager/User: Repository if users are stored in memory/file
+Classes with logic menu: Command if menu actions grow beyond simple if/elif
+final course project: Repository, Command, Facade, or Observer when the domain needs them
+```
+
+Most arithmetic, string, list, and single-function homework tasks should not use
+design patterns.
+
 ## Strategy pattern
 
 Use Strategy when the project needs interchangeable algorithms.
@@ -120,6 +172,9 @@ game guess-checking strategy
 ```
 
 Do not use Strategy for one simple `if` statement.
+
+In Python, a strategy can be a function. Use strategy classes only when each
+strategy needs its own state or several related methods.
 
 ## Factory Method pattern
 
@@ -180,6 +235,9 @@ A menu maps user choices to command functions.
 
 Do not use Command if a simple `if/elif` menu is enough.
 
+In small console menus, a dictionary mapping menu choices to functions is often
+the cleanest Command-style implementation.
+
 ## Adapter pattern
 
 Use Adapter when existing code or external library behavior needs to be converted to a project-friendly interface.
@@ -233,6 +291,9 @@ task execution logs
 ```
 
 Do not use Observer unless there are real subscribers/listeners.
+
+Observer is mainly for larger final-project features. Do not add it to
+homework functions just to log output.
 
 ## Pattern documentation requirement
 

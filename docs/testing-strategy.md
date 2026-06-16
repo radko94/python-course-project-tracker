@@ -68,6 +68,11 @@ tests/integration/
 
 Use unit tests for isolated logic.
 
+Every change to Python files that changes executable behavior must include or
+update unit tests for the changed behavior. Integration tests are useful for
+console flows and file I/O, but they do not replace unit tests for pure
+functions and class methods.
+
 Examples:
 
 ```text id="y5kygf"
@@ -391,11 +396,19 @@ Do not add excessive validation if the task does not require it.
 
 Use coverage to measure tested code.
 
+Target at least 80% total code coverage for implemented Python code.
+
+Coverage must support meaningful tests, not replace them. It is acceptable to
+fall below 80% only when the remaining code is trivial wrappers, manual demo
+scripts, or intentionally untestable environment glue. Report the reason
+clearly.
+
 Preferred commands:
 
 ```bash id="s64o1r"
 python -m coverage run -m pytest
 python -m coverage report
+python -m coverage report --fail-under=80
 ```
 
 Optional HTML report:
@@ -418,6 +431,7 @@ Full validation:
 python -m pytest
 python -m coverage run -m pytest
 python -m coverage report
+python -m coverage report --fail-under=80
 python -m ruff check .
 python -m ruff format --check .
 python -m mypy src
@@ -501,6 +515,16 @@ file outputs
 important state changes
 ```
 
+For homework/classwork implementations, also test:
+
+```text id="k7dctg"
+course examples from the original statement
+required filenames or generated filenames
+required printed output when specified
+task-specific invalid input rules
+edge cases implied by boundaries
+```
+
 Optional tests:
 
 ```text id="5yzoh9"
@@ -541,6 +565,9 @@ No non-trivial code change is complete until:
 ```text id="qvn1te"
 relevant tests exist
 relevant tests pass
+unit tests cover changed Python logic
+coverage has been measured for Python implementation work
+80% coverage target is met or the shortfall is explained
 validation commands are reported
 known failures are explained
 ```

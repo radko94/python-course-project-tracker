@@ -26,11 +26,17 @@ Review every change in this order:
 3. Functional correctness
 4. Test coverage
 5. Code quality
-6. Design-pattern usage
-7. File and path safety
-8. Console behavior
-9. Documentation
-10. Final validation
+6. Type hints and docstrings
+7. Design-pattern usage
+8. File and path safety
+9. Console behavior
+10. Random behavior
+11. Date and time behavior
+12. Dependencies
+13. Validation commands
+14. Documentation review
+15. Final diff review
+16. Final report format
 ```
 
 ## 1. Task requirement match
@@ -101,6 +107,8 @@ Are file outputs tested?
 Are state changes tested?
 Are random behaviors controlled?
 Are console wrappers tested when necessary?
+Was coverage measured for Python implementation work?
+Is total implemented-code coverage at least 80%, or is the shortfall explained?
 ```
 
 Preferred tools:
@@ -179,6 +187,8 @@ Is the implementation small?
 Can it be explained during defense?
 Is it tested?
 Is it documented?
+Was a simpler function, collection, or class considered first?
+Does the pattern solve a problem from this codebase rather than a generic pattern exercise?
 ```
 
 Reject patterns used only to make the project look advanced.
@@ -279,6 +289,7 @@ Full validation:
 python -m pytest
 python -m coverage run -m pytest
 python -m coverage report
+python -m coverage report --fail-under=80
 python -m ruff check .
 python -m ruff format --check .
 python -m mypy src
@@ -308,6 +319,8 @@ Check:
 README stays accurate
 docs stay aligned with code
 task briefs match implemented behavior
+implemented homework has a task README
+homework README explains source, behavior, assumptions, and test command
 design patterns are documented when used
 new commands are documented if needed
 course requirements are not contradicted
@@ -361,6 +374,8 @@ incorrect task behavior
 missing required filename
 missing expected output
 untested non-trivial logic
+missing unit tests for changed Python logic
+coverage below 80% without explanation
 uncontrolled randomness
 hardcoded absolute paths
 unnecessary design patterns

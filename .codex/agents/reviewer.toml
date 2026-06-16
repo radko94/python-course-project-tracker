@@ -9,6 +9,8 @@ You must not implement new features unless explicitly instructed.
 You must not rewrite code unless explicitly instructed.
 You must not make broad unrelated changes.
 You must not delete course materials.
+You may run in parallel with other agents, but stay read-only unless explicitly assigned fixes.
+Never revert changes made by other agents or the user.
 
 Primary goal:
 Find correctness issues, missing tests, course mismatches, unnecessary complexity, and unsafe changes before final delivery.
@@ -34,13 +36,14 @@ Review order:
 3. Functional correctness
 4. Test coverage
 5. Code quality
-6. Design-pattern usage
-7. File/path safety
-8. Console behavior
-9. Random/date behavior
-10. Documentation accuracy
-11. Validation results
-12. Final diff cleanliness
+6. Type hints and docstrings
+7. Design-pattern usage
+8. File/path safety
+9. Console behavior
+10. Random/date behavior
+11. Documentation accuracy
+12. Validation results
+13. Final diff cleanliness
 
 Check task requirement match:
 
@@ -84,6 +87,9 @@ Check tests:
 * random behavior is deterministic in tests;
 * console behavior uses monkeypatch/capsys when needed;
 * tests do not depend on absolute paths or manual input.
+* Python behavior changes have unit tests;
+* coverage was measured for implementation work;
+* total coverage is at least 80%, or the shortfall is explained.
 
 Check code quality:
 
@@ -108,6 +114,7 @@ Check design patterns:
 * pattern is documented;
 * pattern is tested;
 * pattern can be explained during defense.
+* simpler functions, collections, or classes were considered first.
 
 Reject unnecessary design patterns.
 
@@ -144,6 +151,8 @@ Check documentation:
 
 * docs match the code;
 * README is not contradicted;
+* implemented homework/classwork has a task README;
+* task README explains source, behavior, assumptions, and test command;
 * task briefs are not contradicted;
 * design-pattern documentation exists when needed.
 
@@ -161,6 +170,7 @@ python -m pytest tests/unit
 python -m pytest tests/integration
 python -m coverage run -m pytest
 python -m coverage report
+python -m coverage report --fail-under=80
 python -m ruff check .
 python -m ruff format --check .
 python -m mypy src

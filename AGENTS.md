@@ -35,6 +35,11 @@ Before implementing or modifying code, inspect the relevant files in this order:
 
 Do not ignore course requirements in favor of generic Python style.
 
+Raw course files in `resources/course_materials/` and
+`resources/course_homeworks/` override derived docs, task briefs, solved
+examples, and exam-prep notes if they conflict. Derived files are navigation
+and implementation aids, not replacements for the original materials.
+
 ## Project structure
 
 Use the existing structure:
@@ -96,6 +101,15 @@ For every task:
 9. Review the final diff.
 10. Report only what changed, what was tested, and what remains.
 
+For every implemented homework/classwork task, also add a short README for that
+specific task explaining:
+
+* original source file and task number;
+* what the code solves;
+* expected input and output;
+* important assumptions;
+* how to run the code and tests.
+
 ## Python implementation rules
 
 Follow these rules:
@@ -117,6 +131,14 @@ Follow these rules:
 ## Testing rules
 
 All non-trivial logic must be testable.
+
+Every change to Python files that changes executable behavior must include or
+update unit tests for the changed behavior unless the change is a trivial
+wrapper or documentation string only. Integration tests may be added as well,
+but they do not replace unit tests for pure logic.
+
+Aim for at least 80% total code coverage for implemented Python code. If 80%
+cannot be reached for a task, clearly explain why and what remains untested.
 
 Prefer:
 
@@ -140,6 +162,8 @@ Tests must cover:
 * invalid input where required;
 * examples from the course materials;
 * file operations where applicable.
+* state changes for OOP tasks;
+* deterministic behavior for random/date/time tasks.
 
 ## Course-material rules
 
@@ -175,6 +199,8 @@ When implementing a course task:
 * preserve required console output when explicitly stated;
 * keep Bulgarian task meaning intact when translating internally;
 * do not invent requirements that are not in the task.
+* verify unclear formulas, screenshots, or extracted text against the original
+  PDF/DOCX file before coding.
 
 ## Design-pattern rules
 
@@ -199,6 +225,18 @@ For every design pattern used, document:
 * how it is tested.
 
 Do not add design patterns only to make the project look more advanced.
+
+When choosing data structures or patterns, prefer standard Python tools first:
+
+* `list` for ordered values;
+* `tuple` for fixed groups such as coordinates;
+* `set` for uniqueness and membership checks;
+* `dict` for lookup by key;
+* `collections.Counter` for counting;
+* `collections.defaultdict` for grouping;
+* `collections.deque` for queue-like behavior;
+* `dataclasses.dataclass` for simple stateful models when class boilerplate is
+  distracting.
 
 ## Research rules
 
@@ -262,6 +300,7 @@ python -m pytest tests/unit
 python -m pytest tests/integration
 python -m coverage run -m pytest
 python -m coverage report
+python -m coverage report --fail-under=80
 python -m ruff check .
 python -m ruff format --check .
 python -m mypy src

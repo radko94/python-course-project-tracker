@@ -143,6 +143,24 @@ basic OOP modeling
 design patterns
 ```
 
+## Course sequence
+
+The audited lectures and handouts present the course roughly in this order:
+
+```text
+1. Python setup, interpreter, scripts, print(), input(), variables, data types
+2. Arithmetic operators, assignment, type conversion, boolean logic
+3. if / elif / else and basic validation
+4. for and while loops, break, continue, pass, nested loops
+5. lists, multidimensional lists, tuples, sets, dictionaries
+6. functions, arguments, default values, return values, scope, recursion
+7. modules and standard libraries: math, random, datetime, sys, os
+8. file handling, CSV files, plotting with matplotlib / pyplot
+9. exceptions, assertions, and defensive input handling
+10. classes, objects, constructors, destructors, attributes, methods
+11. OOP modeling, abstraction, encapsulation, and basic design patterns
+```
+
 ## Course materials
 
 Primary course materials are stored in:
@@ -151,7 +169,15 @@ Primary course materials are stored in:
 resources/course_materials/
 ```
 
-Known materials:
+Audited inventory:
+
+```text
+Audit date: 2026-06-16
+14 PDF files
+7 DOCX homework/classwork files
+```
+
+Primary PDF materials:
 
 ```text
 CS338.pdf
@@ -164,11 +190,20 @@ Python_Lecture_5.pdf
 Python_Handout_2_2.pdf
 Python_Handout_4.pdf
 Python_Status_Credits_Grading.pdf
-Loops and Conditionals Exercises.pdf
+Loops and Conditionals Excercises.pdf
 Functions Exercises.pdf
-Classes with logic Exercises.pdf
+Classes with logic Excercises.pdf
+```
+
+Secondary reference material:
+
+```text
 PythonNotesForProfessionals.pdf
 ```
+
+`PythonNotesForProfessionals.pdf` is an 856-page external reference book. Use
+it only as fallback background material. It must not override the syllabus,
+lectures, handouts, homework DOCX files, or exercise PDFs.
 
 ## Homework and classwork materials
 
@@ -189,6 +224,26 @@ classwork8.docx
 classwork9.docx
 classwork10.docx
 ```
+
+These DOCX files are concrete classwork/homework sources. They are the most
+important materials to normalize into task briefs before implementation.
+
+## Source priority
+
+When materials disagree, use this priority:
+
+```text
+1. Original homework/classwork DOCX task statement
+2. Original exercise PDF task statement
+3. Syllabus, lecture, handout, and grading PDFs
+4. Normalized task brief
+5. Solved example or exam-prep note
+6. PythonNotesForProfessionals.pdf as secondary reference only
+```
+
+PDF/DOCX text extraction can lose superscripts, formulas, fractions,
+screenshots, and spacing. Verify unclear mathematical expressions, diagrams,
+or example output formatting against the original file before coding.
 
 ## Homework topic map
 
@@ -345,7 +400,7 @@ This file is a strong target for pure string utility functions and parametrized 
 
 ## Exercise materials topic map
 
-### `Loops and Conditionals Exercises.pdf`
+### `Loops and Conditionals Excercises.pdf`
 
 Focus:
 
@@ -387,7 +442,7 @@ palindrome checking
 function-based problem decomposition
 ```
 
-### `Classes with logic Exercises.pdf`
+### `Classes with logic Excercises.pdf`
 
 Focus:
 

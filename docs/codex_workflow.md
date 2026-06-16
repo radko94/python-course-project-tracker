@@ -181,6 +181,26 @@ avoid unnecessary dependencies
 avoid unnecessary design patterns
 ```
 
+When implementing a homework/classwork task, add a task README. Prefer:
+
+```text
+src/homeworks/<task_slug>/README.md
+```
+
+If the implementation must preserve a direct-submission filename, keep that
+wrapper compatible and still document the task in the nearest implementation
+README.
+
+The README should state:
+
+```text
+original source file and task number
+what the code solves
+expected input and output
+assumptions or ambiguities
+how to run tests
+```
+
 Preferred structure:
 
 ```text
@@ -204,6 +224,10 @@ course task -> pure function -> unit test -> optional console wrapper
 
 The course materials are the source of truth for behavior.
 
+Raw files in `resources/course_materials/` and
+`resources/course_homeworks/` override task briefs, solved examples,
+exam-prep notes, and docs if there is a conflict.
+
 When solving classwork/homework:
 
 ```text
@@ -220,6 +244,28 @@ If a homework explicitly says all code must be in one file, preserve that requir
 
 For the structured project version, reusable logic may still be extracted into modules if the submission wrapper remains compatible.
 
+## 7a. Resource extraction workflow
+
+Before implementing from raw course material, normalize the task when useful:
+
+```text
+original resource -> normalized task brief -> implementation -> tests -> review
+```
+
+For DOCX/PDF extraction:
+
+```text
+preserve Bulgarian meaning
+preserve exact required filenames
+preserve examples and expected output
+record unclear formulas or formatting as ambiguous
+cite the original file and task/page when possible
+verify formulas, screenshots, powers, fractions, and layout-sensitive output against the original
+```
+
+Do not rename original resource files, even when filenames contain spelling
+mistakes. Match the filenames that exist on disk.
+
 ## 8. Testing workflow
 
 For every non-trivial change:
@@ -227,6 +273,7 @@ For every non-trivial change:
 ```text
 add or update unit tests
 add integration tests for file I/O or console flows when needed
+measure coverage for Python implementation work
 run relevant tests
 run linting when available
 run type checking when available
@@ -240,6 +287,7 @@ python -m pytest tests/unit
 python -m pytest tests/integration
 python -m coverage run -m pytest
 python -m coverage report
+python -m coverage report --fail-under=80
 python -m ruff check .
 python -m ruff format --check .
 python -m mypy src
@@ -248,6 +296,9 @@ python -m mypy src
 Use only the commands relevant to the current change.
 
 If a command fails, fix the issue or clearly report the failure.
+
+Python implementation work should reach at least 80% total coverage. If it
+does not, report why the remaining lines are not covered.
 
 ## 9. Test design rules
 
@@ -294,6 +345,11 @@ add tests
 Do not use design patterns only to make the project look advanced.
 
 Every pattern must be explainable during course defense.
+
+Prefer simple Python data structures and functions before patterns. Use a
+pattern only when it removes real duplication, separates storage from logic,
+isolates menu actions, adapts an awkward interface, or simplifies a multi-step
+workflow.
 
 ## 11. File I/O workflow
 

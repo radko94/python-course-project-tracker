@@ -19,11 +19,15 @@ Before coding, read the relevant project context from docs/.
 Before changing code, inspect the relevant task files under resources/ and tasks/.
 Prefer pure, testable Python functions plus thin console wrappers.
 Keep solutions course-compatible, readable, and defensible.
+For Python behavior changes, require unit tests and aim for at least 80% coverage.
+When implementing homework/classwork, add a short task README near the implementation.
 Use online research when working with unfamiliar APIs, dependencies, tooling, or design patterns.
 Use official documentation as the primary source.
 Do not overengineer beginner course tasks.
 Do not rename project folders without explicit permission.
 Do not delete course materials.
+Use parallel subagents for separable exploration, research, testing, and review work.
+When agents edit files in parallel, assign disjoint ownership and never let multiple agents edit the same file at the same time.
 Keep final responses short.
 """
 
@@ -42,20 +46,20 @@ job_max_runtime_seconds = 1800
 
 [agents.explorer]
 config_file = "agents/explorer.toml"
-description = "Read-heavy project and course-material exploration agent. Use before implementation when task context is unclear."
+description = "Read-only project and course-material exploration agent. Run in parallel with docs-researcher before implementation when task context is unclear."
 
 [agents.docs-researcher]
 config_file = "agents/docs-researcher.toml"
-description = "Official-documentation research agent. Use for Python APIs, pytest, Ruff, mypy, dependencies, tooling, and design patterns."
+description = "Read-only official-documentation research agent. Run in parallel for Python APIs, pytest, coverage, Ruff, mypy, dependencies, tooling, data structures, and design patterns."
 
 [agents.implementer]
 config_file = "agents/implementer.toml"
-description = "Implementation agent. Use for writing or updating production Python code after context is clear."
+description = "Implementation agent. Use after context is clear; assign explicit file ownership and avoid parallel edits to the same files."
 
 [agents.tester]
 config_file = "agents/tester.toml"
-description = "Testing agent. Use for writing and running pytest unit/integration tests."
+description = "Testing agent. Use for pytest unit/integration tests, coverage validation, and test-gap closure; avoid production edits unless explicitly assigned."
 
 [agents.reviewer]
 config_file = "agents/reviewer.toml"
-description = "Review agent. Use before finalizing changes to check correctness, tests, simplicity, and course compatibility."
+description = "Review agent. Use before finalizing changes to check correctness, tests, 80% coverage target, task README coverage, simplicity, and course compatibility."

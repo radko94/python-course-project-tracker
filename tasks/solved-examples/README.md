@@ -42,6 +42,30 @@ functions-solutions.md
 classes-with-logic-solutions.md
 ```
 
+## Planned solved-example status
+
+Use this queue when adding solved examples:
+
+```text
+classwork1-solutions.md: planned
+controlflow-solutions.md: planned
+classwork4-solutions.md: planned
+classwork5-solutions.md: planned
+classwork8-solutions.md: planned
+classwork9-solutions.md: planned
+classwork10-solutions.md: planned
+loops-and-conditionals-solutions.md: planned
+functions-solutions.md: planned
+classes-with-logic-solutions.md: planned
+```
+
+Create solved examples only after the related task brief exists or the
+original source has been rechecked directly.
+
+Use homework DOCX files first, then exercise PDFs, then lecture/handout PDFs
+as supporting context. Use `PythonNotesForProfessionals.pdf` only as fallback
+reference material.
+
 ## Solved example format
 
 Use this format:
@@ -86,6 +110,7 @@ When adding solved examples:
 * include edge cases where useful;
 * link related tests when available;
 * mark unverified solutions clearly.
+* cite the original source file and task number/page when possible.
 
 ## Verification status
 

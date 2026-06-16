@@ -19,6 +19,11 @@ tasks/solved-examples/
 
 Do not edit the original course files.
 
+Use homework DOCX files and exercise PDFs as the most concrete practical
+sources. Use lecture, syllabus, handout, and grading PDFs for theory and exam
+context. Use `PythonNotesForProfessionals.pdf` only as fallback reference
+material.
+
 ## Recommended files
 
 Use this folder for:
@@ -123,6 +128,29 @@ methods
 basic OOP logic
 design patterns
 ```
+
+## Audited topic priorities
+
+Based on the current resources, prioritize exam-prep notes in this order:
+
+```text
+1. Python basics, input/output, variables, data types, type conversion
+2. Arithmetic, boolean logic, conditionals, validation
+3. Loops, break, continue, pass, nested-loop patterns
+4. Lists, multidimensional lists, tuples, sets, dictionaries
+5. String slicing, replacement, word counting, formatting
+6. Functions, arguments, return values, scope, recursion
+7. File I/O, generated files, CSV parsing
+8. math, random, datetime, sys, os, getpass
+9. matplotlib / pyplot plotting from file data
+10. Exceptions and assertions
+11. OOP classes, constructors, attributes, methods, state changes
+12. Random games: Guess the Number, Cows and Bulls
+13. Basic design patterns with restrained, course-compatible examples
+```
+
+Use `PythonNotesForProfessionals.pdf` only as fallback reference material.
+Do not turn exam-prep notes into long generic tutorials.
 
 ## Final rule
 

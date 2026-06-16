@@ -395,14 +395,29 @@ Use the simplest correct data structure.
 Guidelines:
 
 ```text
-list: ordered collection
-tuple: fixed group of values
-set: unique values
-dict: key-value lookup
+list: ordered collection, user-entered numbers, task rows, mutable sequences
+tuple: fixed group of values, coordinates, date parts, immutable pairs
+set: unique values, membership checks, duplicate removal
+dict: key-value lookup, username -> User, task id -> result
+collections.Counter: character, word, digit, or category counts
+collections.defaultdict: grouping values by key
+collections.deque: queue-like behavior, recent history, turn/order processing
+dataclass: simple stateful model with mostly attributes
 class: object with state and behavior
 ```
 
 Prefer dictionaries when fast lookup by key is needed, such as `username -> User`.
+
+Prefer built-in collections before custom classes. Add a custom class only when
+the data has meaningful behavior, validation, state changes, or course-required
+methods.
+
+Use `dataclasses.dataclass` only when it makes an OOP model clearer and does
+not hide beginner course logic. For course tasks that explicitly require a
+constructor or printed method behavior, preserve that requirement.
+
+Avoid advanced structures when a simple loop over a `list` or `dict` is easier
+to explain during defense.
 
 ## Design patterns
 

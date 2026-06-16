@@ -36,6 +36,24 @@ functions-exercises.md
 classes-with-logic-exercises.md
 ```
 
+Create the DOCX-derived task briefs first, then the exercise-PDF briefs:
+
+```text
+1. classwork1.md
+2. controlflow.md
+3. classwork4.md
+4. classwork5.md
+5. classwork8.md
+6. classwork9.md
+7. classwork10.md
+8. loops-and-conditionals-exercises.md
+9. functions-exercises.md
+10. classes-with-logic-exercises.md
+```
+
+Use lecture, handout, syllabus, and grading PDFs as supporting context.
+Use `PythonNotesForProfessionals.pdf` only as fallback reference material.
+
 ## Task brief format
 
 Each task brief should use this format:
@@ -46,6 +64,10 @@ Each task brief should use this format:
 ## Source
 
 Original file:
+
+Original task/page:
+
+Verification status:
 
 ## Topic
 
@@ -95,6 +117,28 @@ When creating task briefs:
 * mark unclear requirements as ambiguous;
 * keep implementation notes short;
 * include testing notes for non-trivial tasks.
+* cite the original file and task number/page when possible;
+* record whether the brief was verified against the original PDF/DOCX.
+
+## Extraction notes
+
+Text extracted from PDF and DOCX files can lose formatting.
+
+Verify against the original resource when a task contains:
+
+```text
+powers or superscripts
+fractions
+formulas
+tables
+screenshots
+console shapes
+spacing-sensitive output
+unclear Bulgarian wording
+```
+
+Do not rename original resource files, even when their filenames contain
+spelling mistakes. Use the filename that exists in `resources/`.
 
 ## Implementation guidance
 
