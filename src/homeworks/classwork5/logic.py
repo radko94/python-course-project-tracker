@@ -6,7 +6,6 @@ as public wrappers.
 """
 
 from math import isclose, sqrt
-from typing import overload
 
 ROOM_BED_PRICE = 30.0
 DELIVERY_PRICE = 5.0
@@ -66,20 +65,7 @@ def print_food_order_price(
     print(calculate_food_order_price(pizza_price, pizza_amount, drink_price, drinks_amount))
 
 
-@overload
-def calcPrice(days: int, beds: int, ticket: float) -> float: ...
-
-
-@overload
-def calcPrice(
-    pizza_price: float,
-    pizza_amount: int,
-    drink_price: float,
-    drinks_amount: int,
-) -> None: ...
-
-
-def calcPrice(*args: float) -> float | None:
+def calcPrice(*args: int | float) -> float | None:
     """Course-compatible dispatcher for the two required calcPrice tasks."""
     if len(args) == 3:
         days, beds, ticket = args

@@ -9,7 +9,6 @@ from homeworks.classwork1 import (
     main,
 )
 
-
 EXPECTED_ARITHMETIC_VALUES = [
     27.920827186959386,
     23.614487239975006,
@@ -63,7 +62,7 @@ def test_arithmetic_expression_registry_has_20_tasks():
 
 @pytest.mark.parametrize(
     ("task_index", "expected"),
-    enumerate(EXPECTED_ARITHMETIC_VALUES, start=1),
+    list(enumerate(EXPECTED_ARITHMETIC_VALUES, start=1)),
 )
 def test_each_arithmetic_expression_returns_expected_value(task_index: int, expected):
     expression = ARITHMETIC_EXPRESSIONS[task_index - 1]
@@ -84,7 +83,7 @@ def test_logical_expression_registry_has_20_tasks():
 
 @pytest.mark.parametrize(
     ("task_index", "expected"),
-    enumerate(EXPECTED_LOGICAL_VALUES, start=21),
+    list(enumerate(EXPECTED_LOGICAL_VALUES, start=21)),
 )
 def test_each_logical_expression_returns_expected_value(task_index: int, expected: bool):
     expression = LOGICAL_EXPRESSIONS[task_index - 21]

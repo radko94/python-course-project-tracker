@@ -5,7 +5,6 @@ import importlib
 from pathlib import Path
 from typing import Protocol
 
-
 COURSE_BYTES_PER_MEGABYTE = 1024
 
 
@@ -176,9 +175,7 @@ def save_math_csv_plot(
 def read_filenames(input_path: Path) -> list[str]:
     """Read non-empty file names from a UTF-8 text file."""
     return [
-        line.strip()
-        for line in input_path.read_text(encoding="utf-8").splitlines()
-        if line.strip()
+        line.strip() for line in input_path.read_text(encoding="utf-8").splitlines() if line.strip()
     ]
 
 

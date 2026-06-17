@@ -97,9 +97,7 @@ def arithmetic_expression_17() -> float:
 
 def arithmetic_expression_18() -> float:
     """Return the value of arithmetic expression 18."""
-    return (1.71 ** (1.81 * 4.1) + (3 % 4) ** int(3.1 + 5.4)) / (
-        2 ** (2 / 3) + (4 / 5) ** (1 / 2)
-    )
+    return (1.71 ** (1.81 * 4.1) + (3 % 4) ** int(3.1 + 5.4)) / (2 ** (2 / 3) + (4 / 5) ** (1 / 2))
 
 
 def arithmetic_expression_19() -> float:
@@ -109,7 +107,7 @@ def arithmetic_expression_19() -> float:
 
 def arithmetic_expression_20() -> float:
     """Return the value of arithmetic expression 20."""
-    return ((((2**3) ** 4) ** 2) ** -1)
+    return (((2**3) ** 4) ** 2) ** -1
 
 
 def logical_expression_21() -> bool:

@@ -11,8 +11,8 @@ from homeworks.classwork5 import (
     checkP,
     crypt,
     distance,
-    makeEquation,
     make_equation_string,
+    makeEquation,
     print_food_order_price,
     printEmployee,
     series,
@@ -43,11 +43,7 @@ def test_distance_with_same_point_returns_zero():
 def test_print_employee_with_valid_age_prints_expected_format(capsys):
     printEmployee("Ivan", "Ivanov", 34, "Manager")
 
-    assert capsys.readouterr().out == (
-        "Name: Ivan Ivanov\n"
-        "Age: 34\n"
-        "Position: Manager\n"
-    )
+    assert capsys.readouterr().out == ("Name: Ivan Ivanov\nAge: 34\nPosition: Manager\n")
 
 
 def test_print_employee_with_negative_age_prints_error(capsys):

@@ -213,10 +213,7 @@ def group_rows_fixed_size(
         raise ValueError("row_size must be positive")
 
     numbers = collect_numbers(values, sentinel)
-    return [
-        numbers[index : index + row_size]
-        for index in range(0, len(numbers), row_size)
-    ]
+    return [numbers[index : index + row_size] for index in range(0, len(numbers), row_size)]
 
 
 def group_rows_by_row_number(

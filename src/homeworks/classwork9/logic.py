@@ -168,8 +168,7 @@ def score_cows_and_bulls(secret: str, guess: str) -> tuple[int, int]:
         raise ValueError("guess must be a 4-digit number with unique digits")
 
     bulls = sum(
-        secret_digit == guess_digit
-        for secret_digit, guess_digit in zip(secret, guess, strict=True)
+        secret_digit == guess_digit for secret_digit, guess_digit in zip(secret, guess, strict=True)
     )
     cows = len(set(secret) & set(guess)) - bulls
     return cows, bulls

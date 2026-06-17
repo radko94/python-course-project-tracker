@@ -60,9 +60,9 @@ def solve_quadratic_equation(a: float, b: float, c: float) -> tuple[str, tuple[c
     if discriminant == 0:
         return "one real root", (-b / (2 * a),)
 
-    first_root = (-b + complex_sqrt(discriminant)) / (2 * a)
-    second_root = (-b - complex_sqrt(discriminant)) / (2 * a)
-    return "two complex roots", (first_root, second_root)
+    first_complex_root = (-b + complex_sqrt(discriminant)) / (2 * a)
+    second_complex_root = (-b - complex_sqrt(discriminant)) / (2 * a)
+    return "two complex roots", (first_complex_root, second_complex_root)
 
 
 def divisibility_by_2_3_7(number: int) -> str:
