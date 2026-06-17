@@ -49,7 +49,7 @@ select = ["E", "F", "I", "UP"]
 [tool.mypy]
 python_version = "3.11"
 mypy_path = "src"
-packages = ["homeworks"]
+packages = ["homeworks", "course_project"]
 disallow_untyped_defs = false
 warn_unused_ignores = true
 warn_redundant_casts = true

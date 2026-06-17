@@ -25,6 +25,12 @@ Original files in `resources/` remain the source of truth.
 | `resources/course_materials/Functions Exercises.pdf` | `tasks/task-briefs/functions-exercises.md` | Missing | Tasks 1-9 are visible in extracted text; tasks 10-12 need original PDF verification because extracted text omits the full requirements. |
 | `resources/course_materials/Classes with logic Excercises.pdf` | `tasks/task-briefs/classes-with-logic-exercises.md` | Missing | OOP exercise sets for Library/Book, ConcertHall/Person, Account/Card, and LoginManager/User. |
 
+## Final Course Project
+
+| Source | Brief | Implementation | Notes |
+| --- | --- | --- | --- |
+| Moodle screenshot titled `Курсова задача` | `tasks/task-briefs/course-project.md` | `src/course_project/` | Console Python app with several functions; classes preferred; GUI/web optional bonus. |
+
 ## Supporting Course Materials
 
 The remaining PDFs in `resources/course_materials/` are syllabus, lectures,

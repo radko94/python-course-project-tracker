@@ -61,6 +61,40 @@ At least 14 points from semester control
 At least 22 points from the exam procedure
 ```
 
+## Course project assignment
+
+The Moodle screenshot supplied by the student shows a course assignment titled
+`Курсова задача`.
+
+Observed assignment details:
+
+```text
+Opened: Thursday, 2 June 2022, 00:00
+```
+
+Extracted requirement:
+
+```text
+Write a console application in Python with several functions. It is desirable
+to use classes to implement the functionality. If a graphical or web interface
+is implemented, bonus points are awarded.
+```
+
+Course-compatible interpretation:
+
+* the required deliverable is a Python console application;
+* the application must contain several functions;
+* classes are strongly preferred for modeling the functionality;
+* GUI or web UI is optional bonus work, not required for the base project;
+* the code must remain readable and defensible for a university course defense.
+
+In this repository, the final course project should follow the same preferred
+structure used for homework solutions:
+
+```text
+pure logic and classes -> unit tests -> thin console wrapper
+```
+
 ## Expected project style
 
 The course expects mostly console-based Python programs.
