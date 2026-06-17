@@ -1,0 +1,41 @@
+"""Classwork 4 list and two-dimensional-list exercises."""
+
+from homeworks.classwork4.classwork4 import (
+    DEFAULT_SYMBOLS,
+    SENTINEL,
+    adjacent_pairs_with_sum_limit,
+    adjacent_values_with_sum_limit,
+    average_numbers,
+    collect_numbers,
+    collect_numbers_with_length,
+    count_symbol,
+    even_index_values_reversed,
+    group_rows_by_row_number,
+    group_rows_fixed_size,
+    non_negative_numbers_reversed,
+    parse_number,
+    split_even_odd,
+    sublist_by_indexes,
+    sum_even_indexes_product_odd_indexes,
+    sum_of_squares,
+)
+
+__all__ = [
+    "DEFAULT_SYMBOLS",
+    "SENTINEL",
+    "adjacent_pairs_with_sum_limit",
+    "adjacent_values_with_sum_limit",
+    "average_numbers",
+    "collect_numbers",
+    "collect_numbers_with_length",
+    "count_symbol",
+    "even_index_values_reversed",
+    "group_rows_by_row_number",
+    "group_rows_fixed_size",
+    "non_negative_numbers_reversed",
+    "parse_number",
+    "split_even_odd",
+    "sublist_by_indexes",
+    "sum_even_indexes_product_odd_indexes",
+    "sum_of_squares",
+]
